@@ -1,0 +1,16 @@
+{
+  "name": "OptimizeClaw · 性能钳",
+  "GUID": "claw.optimize",
+  "author": "2678369588",
+  "version": "1.2.0",
+  "description": "OptimizeClaw · 性能钳 v1.2.0 — bilingual (中文 / English) safe performance & profiler mod for WorldBox 0.51.2 (NML). / 中英文双语可切换的 WorldBox 0.51.2 安全性能优化与剖析模组（右上角 English / 中文 按钮一键切换并保存）。离屏闲置单位 AI 与决策错峰、原生索敌周期减负、静止名称牌与小地图限频、音频表现层轮询减负、暂停期择机 GC；内置原生 Bench 19 子系统耗时分解、模组耗时画像、A/B/A 同图基准（全程禁写存档）、11 项自检审计与一键精确还原。不碰计时器、寿命、饥饿、寻路或文明进程。F10 或左侧按钮打开窗口。",
+  "RepoUrl": "https://github.com/2678369588/OptimizeClaw",
+  "targetGameBuild": 719,
+  "ModType": 0,
+  "UsePublicizedAssembly": true,
+  "IsNCMSMod": false,
+  "iconPath": "icon.png",
+  "Dependencies": [],
+  "OptionalDependencies": [],
+  "IncompatibleWith": []
+}

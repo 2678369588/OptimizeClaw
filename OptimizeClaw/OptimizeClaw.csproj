@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>OptimizeClaw</AssemblyName>
+    <RootNamespace>OptimizeClaw</RootNamespace>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 游戏根目录：优先用 -p:WB="..." 或环境变量 WB；否则从工程目录向上最多 4 级自动查找 worldbox_Data\Managed -->
+    <WBCand0>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))))</WBCand0>
+    <WBCand1>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))))</WBCand1>
+    <WBCand2>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..'))))</WBCand2>
+    <WBCand3>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..'))))</WBCand3>
+    <WB Condition="'$(WB)' != ''">$([MSBuild]::EnsureTrailingSlash('$(WB)'))</WB>
+    <WB Condition="'$(WB)' == '' and Exists('$(WBCand0)worldbox_Data\Managed')">$(WBCand0)</WB>
+    <WB Condition="'$(WB)' == '' and Exists('$(WBCand1)worldbox_Data\Managed')">$(WBCand1)</WB>
+    <WB Condition="'$(WB)' == '' and Exists('$(WBCand2)worldbox_Data\Managed')">$(WBCand2)</WB>
+    <WB Condition="'$(WB)' == '' and Exists('$(WBCand3)worldbox_Data\Managed')">$(WBCand3)</WB>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp-Publicized" Condition="Exists('$(WB)worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll')">
+      <HintPath>$(WB)worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(WB)worldbox_Data\Managed\Assembly-CSharp-firstpass.dll')">
+      <HintPath>$(WB)worldbox_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(WB)worldbox_Data\Managed\UnityEngine*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NeoModLoader" Condition="Exists('$(WB)worldbox_Data\StreamingAssets\mods\NeoModLoader.dll')">
+      <HintPath>$(WB)worldbox_Data\StreamingAssets\mods\NeoModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NeoModLoader" Condition="Exists('$(WB)Mods\NML\NeoModLoader.dll') And !Exists('$(WB)worldbox_Data\StreamingAssets\mods\NeoModLoader.dll')">
+      <HintPath>$(WB)Mods\NML\NeoModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony" Condition="Exists('$(WB)worldbox_Data\StreamingAssets\mods\NML\Assemblies\0Harmony.dll')">
+      <HintPath>$(WB)worldbox_Data\StreamingAssets\mods\NML\Assemblies\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckRefs" BeforeTargets="Build" Condition="!Exists('$(WB)worldbox_Data\Managed') Or !Exists('$(WB)worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll')">
+    <Error Text="未找到游戏目录或 Assembly-CSharp-Publicized.dll（当前 WB='$(WB)'）。请先安装 NML 并启动一次游戏生成 Publicized 程序集，然后用 -p:WB=&quot;游戏根目录&quot; 指定位置（见 README）。" />
+  </Target>
+</Project>
